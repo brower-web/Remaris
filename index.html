@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>REMARIS POS - Restoranski sustav</title>
+</head>
+<body>
+
+<!-- CATEGORY BAR -->
+<div id="cat-bar"></div>
+
+<!-- MAIN -->
+<div id="main">
+  <!-- LEFT: Receipt panel -->
+  <div id="left">
+    <div id="left-header">
+      <div class="row"><span class="name">Restoran BL 6 - Restoran</span><span class="date" id="hdr-date"></span></div>
+      <div class="row"><span class="rest">RESTORAN REMARIS</span><span class="time" id="hdr-time"></span></div>
+    </div>
+    <div id="order-cols"><span>Artikl</span><span>Cijena</span><span>Popust</span><span>S pop.</span><span>Kol.</span><span>Ukupno</span></div>
+    <div id="order-list"><div id="order-logo">REMARIS</div></div>
+    <div id="total-bar"><span class="items-count" id="items-count">0 artikala</span><span class="total-val" id="total-val">0.00 €</span></div>
+    <div id="left-footer"><span class="phone">Remaris 📞 01 35 35 090</span><span class="oper">Bojan Bojanić</span></div>
+  </div>
+
+  <!-- RIGHT: Items + controls -->
+  <div id="right">
+    <div id="right-top">
+      <button style="background:var(--green-cat)">PARKIRANA KARTA</button>
+      <button style="background:var(--blue-cat)">TJEDAN RESTORANA</button>
+      <div class="table-ctrl">
+        <span>STOL:</span>
+        <input type="number" id="table-input" value="1" min="1" max="20">
+      </div>
+    </div>
+    <div id="items-area">
+      <div id="welcome">
+        <h1>🍽️ REMARIS POS</h1>
+        <p>Odaberite kategoriju za početak</p>
+        <p style="color:var(--yellow);font-weight:700;margin-top:16px">DNEVNI MENU</p>
+        <button class="daily-btn" onclick="addToOrder('Juha + Glavno jelo',7.00)">Juha + Glavno jelo - 7.00 €</button>
+        <button class="daily-btn" onclick="addToOrder('Glavno jelo',6.00)">Glavno jelo - 6.00 €</button>
+        <button class="daily-btn" onclick="addToOrder('Juha dana',2.50)">Juha dana - 2.50 €</button>
+      </div>
+    </div>
+    <div id="bottom">
+      <div class="ctrl-row">
+        <button class="ctrl-btn" style="background:var(--blue-cat)" onclick="applyDiscount()">POPUST</button>
+        <button class="ctrl-btn" style="background:var(--blue-cat)" onclick="changePrice()">CIJENA</button>
+        <button class="ctrl-btn" style="background:var(--blue-cat)">LOYALTY</button>
+        <button class="ctrl-btn" style="background:var(--accent)" onclick="logout()">ODJAVA</button>
+        <button class="ctrl-btn" style="background:var(--accent)" onclick="clearOrder()">ESC</button>
+      </div>
+      <div class="ctrl-row">
+        <button class="ctrl-btn" style="background:var(--card)">SCAN</button>
+        <button class="ctrl-btn" style="background:var(--card)">OSTALO</button>
+        <button class="ctrl-btn" style="background:var(--green-cat)" onclick="showTotal()">TOTAL</button>
+        <button class="ctrl-btn" style="background:var(--accent)" onclick="if(confirm('Zatvoriti POS?'))window.close()">IZLAZ</button>
+      </div>
+      <div id="numpad-area">
+        <div id="num-display">0</div>
+        <button class="num-btn" style="background:var(--card);font-size:10px" onclick="clearOrder()">BRIŠI<br>SVE</button>
+        <button class="num-btn" style="background:var(--card);font-size:10px" onclick="removeItem()">STORNO</button>
+        <button class="num-btn" style="background:var(--card)" onclick="numPress('7')">7</button>
+        <button class="num-btn" style="background:var(--card)" onclick="numPress('8')">8</button>
+        <button class="num-btn" style="background:var(--card)" onclick="numPress('9')">9</button>
+        <button class="num-btn" style="background:var(--card);font-size:10px">PODJELA</button>
+        <button class="num-btn" style="background:var(--card);font-size:10px" onclick="transferTable()">PREBACI</button>
+        <button class="num-btn" style="background:var(--card)" onclick="numPress('4')">4</button>
+        <button class="num-btn" style="background:var(--card)" onclick="numPress('5')">5</button>
+        <button class="num-btn" style="background:var(--card)" onclick="numPress('6')">6</button>
+        <button class="num-btn" style="background:var(--card);font-size:10px">PREDAJ</button>
+        <button class="num-btn" style="background:var(--card);font-size:10px">FIRME</button>
+        <button class="num-btn" style="background:var(--card)" onclick="numPress('1')">1</button>
+        <button class="num-btn" style="background:var(--card)" onclick="numPress('2')">2</button>
+        <button class="num-btn" style="background:var(--card)" onclick="numPress('3')">3</button>
+        <button class="num-btn num-wide" style="background:var(--card);font-size:10px" onclick="closeDay()">ZAKLJUČAK</button>
+        <button class="num-btn" style="background:var(--card)" onclick="numPress('0')">0</button>
+        <button class="num-btn" style="background:var(--card)" onclick="numPress(',')">.</button>
+        <button class="num-btn" style="background:var(--card);font-size:10px" onclick="payCard()">BEZGOT.</button>
+        <button class="num-btn num-wide" style="background:var(--accent2);font-size:10px" onclick="selectTable()">STOL</button>
+        <button class="num-btn" style="background:var(--accent2)" onclick="payCash()">GOTOVINA</button>
+        <button class="num-btn" style="background:var(--accent2)" onclick="numClear()">ENTER</button>
+        <button class="num-btn" style="background:var(--accent2);font-size:10px" onclick="numClear()">C</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <script src="index.js"></script>
+</body>
+</html>
